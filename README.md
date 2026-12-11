@@ -18,14 +18,14 @@
 
 ---
 
-## Xem Trước 3 Màn Hình Ứng Dụng
+## Ảnh Minh Chứng Thực Tế Ứng Dụng Trên Điện Thoại Android
 
-Bài toán được chọn là bài toán **siêu dễ, trực quan và quen thuộc**: **Giải phương trình bậc nhất $ax + b = 0$** (tự động kiểm tra dữ liệu đầu vào và biện luận đủ 3 trường hợp nghiệm).
+Bài toán được chọn là bài toán **siêu dễ, trực quan và quen thuộc**: **Giải phương trình bậc nhất $ax + b = 0$** (tự động kiểm tra dữ liệu đầu vào và biện luận đủ 3 trường hợp nghiệm). Dưới đây là ảnh chụp màn hình thực tế sau khi biên dịch file `.apk` từ MIT App Inventor và cài đặt trên điện thoại Android thật:
 
 | Màn hình 1: `Screen1` (Trang chủ) | Màn hình 2: `Screen_TacGia` (Tác giả) | Màn hình 3: `Screen_GiaiToan` (Giải toán) |
 | :---: | :---: | :---: |
-| ![Screen 1 - Trang chủ](images/screen1-trang-chu.svg) | ![Screen 2 - Thông tin tác giả](images/screen2-tac-gia.svg) | ![Screen 3 - Giải toán](images/screen3-giai-toan.svg) |
-| Thông báo bài toán + 2 nút: **Vào giải toán** & **Xem thông tin tác giả** | Hiển thị thông tin tác giả + nút **Quay lại màn hình chính** | Nhập hệ số `a`, `b` + nút **Giải toán** / **Làm mới** + khung **Kết quả (Output)** |
+| <img src="images/screen1-trang-chu.jpg" width="240" alt="Screen 1 - Trang chủ" /> | <img src="images/screen2-tac-gia.jpg" width="240" alt="Screen 2 - Thông tin tác giả" /> | <img src="images/screen3-giai-toan.jpg" width="240" alt="Screen 3 - Giải toán" /> |
+| Thông báo bài toán + 2 nút: **Vào giải toán** & **Xem thông tin tác giả** | Hiển thị thông tin tác giả + nút **Quay lại màn hình chính** | Kiểm thử thực tế `a = 3`, `b = -9` → `x = 3.0000` |
 
 > **Dùng ngay mã nguồn MIT App Inventor:** Tải file [`app/GiaiPhuongTrinhBacNhat.aia`](app/GiaiPhuongTrinhBacNhat.aia) → mở <https://ai2.appinventor.mit.edu/> → chọn **Projects → Import project (.aia) from my computer** là mở được toàn bộ 3 màn hình + khối lệnh và bấm **Build → Android App (.apk)** ngay lập tức!  
 > Ngoài ra có thể mở trực tiếp file [`demo/index.html`](demo/index.html) trên trình duyệt để trải nghiệm nhanh giao diện và logic 3 màn hình.
@@ -190,7 +190,7 @@ Ta có thể chọn một trong các phần mềm giả lập phổ biến và n
 | :---: | :--- | :--- | :--- | :--- | :---: |
 | 1 | `Screen1`: Bấm **XEM THÔNG TIN TÁC GIẢ** | *(Không)* | Chuyển sang `Screen_TacGia`, hiện thông tin sinh viên Thành (K59KMT - K235480106066) | Hiển thị đúng, bấm **QUAY LẠI** về `Screen1` mượt mà | Đạt |
 | 2 | `Screen1`: Bấm **VÀO GIẢI TOÁN** | *(Không)* | Chuyển sang `Screen_GiaiToan` | Mở đúng giao diện nhập `a`, `b` | Đạt |
-| 3 | `Screen_GiaiToan`: Nghiệm nguyên dương | `a = 2`, `b = -6` | `✅ Phương trình: 2x + (-6) = 0` → `x = 3.0000` | Đúng tuyệt đối (`3.0000`) | Đạt |
+| 3 | `Screen_GiaiToan`: Nghiệm nguyên dương *(ảnh minh chứng thực tế)* | `a = 3`, `b = -9` | `✅ Phương trình: 3x + (-9) = 0` → `x = 3.0000` | Đúng tuyệt đối (`3.0000`) | Đạt |
 | 4 | `Screen_GiaiToan`: Nghiệm thập phân âm | `a = 3`, `b = 5` | `✅ Phương trình: 3x + (5) = 0` → `x = -1.6667` | Làm tròn 4 chữ số thập phân chuẩn (`-1.6667`) | Đạt |
 | 5 | `Screen_GiaiToan`: Phương trình vô nghiệm | `a = 0`, `b = 7` | `ℹ️ Phương trình: 0x + (7) = 0` → `VÔ NGHIỆM` | Không bị lỗi chia cho 0, kết luận chính xác | Đạt |
 | 6 | `Screen_GiaiToan`: Phương trình vô số nghiệm | `a = 0`, `b = 0` | `ℹ️ Phương trình: 0x + 0 = 0` → `VÔ SỐ NGHIỆM` | Kết luận chính xác | Đạt |
@@ -221,9 +221,9 @@ btapp1/
 │   ├── 03-apk-qr-va-cai-dat.md                # Chi tiết Phần 3 & 4: APK, QR, Máy ảo & Điện thoại thật
 │   └── 04-kiem-thu-va-danh-gia.md             # Chi tiết Phần 5: Kiểm thử & Đánh giá kết quả
 ├── images/
-│   ├── screen1-trang-chu.svg                  # Minh họa giao diện Màn hình 1
-│   ├── screen2-tac-gia.svg                    # Minh họa giao diện Màn hình 2
-│   └── screen3-giai-toan.svg                  # Minh họa giao diện Màn hình 3
+│   ├── screen1-trang-chu.jpg                  # Ảnh chụp thực tế Màn hình 1 trên Android
+│   ├── screen2-tac-gia.jpg                    # Ảnh chụp thực tế Màn hình 2 trên Android
+│   └── screen3-giai-toan.jpg                  # Ảnh chụp thực tế Màn hình 3 trên Android
 └── demo/
     └── index.html                             # Bản mô phỏng tương tác 3 màn hình trên trình duyệt
 ```
