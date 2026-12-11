@@ -1,248 +1,348 @@
-# Bài Tập Về Nhà: Tìm Hiểu & Xây Dựng Ứng Dụng Android 3 Màn Hình Với MIT App Inventor
+<div align="center">
 
-> **Sinh viên thực hiện:** Thành — Lớp **K59KMT** — MSSV: **K235480106066**  
-> **Trường:** Đại học Kỹ thuật Công nghiệp Thái Nguyên (TNUT)  
-> **Email:** `k235480106066@tnut.edu.vn`  
-> **Kho lưu trữ GitHub:** <https://github.com/k235480106066-bot/btapp1>
+**ĐẠI HỌC THÁI NGUYÊN**  
+**TRƯỜNG ĐẠI HỌC KỸ THUẬT CÔNG NGHIỆP (TNUT)**
 
 ---
 
-## Mục Lục Nhanh
+# BÁO CÁO BÀI TẬP VỀ NHÀ
 
-1. [Phần 1: Hiểu biết về MIT App Inventor](#1-hiểu-biết-về-mit-app-inventor) *(Chi tiết: [docs/01-gioi-thieu-mit-app-inventor.md](docs/01-gioi-thieu-mit-app-inventor.md))*
-2. [Phần 2: Hướng dẫn tạo ứng dụng 3 màn hình (Cực dễ cho người mới)](#2-hướng-dẫn-tạo-ứng-dụng-3-màn-hình-bằng-mit-app-inventor) *(Chi tiết: [docs/02-huong-dan-tao-app-3-man-hinh.md](docs/02-huong-dan-tao-app-3-man-hinh.md))*
-3. [Phần 3: File APK làm gì? Mã QR làm gì?](#3-kết-quả-build-file-apk-và-mã-qr-dùng-để-làm-gì) *(Chi tiết: [docs/03-apk-qr-va-cai-dat.md](docs/03-apk-qr-va-cai-dat.md))*
-4. [Phần 4: Cài đặt lên máy ảo Android & Điện thoại thật](#4-cài-đặt-ứng-dụng-lên-máy-ảo-android-và-điện-thoại-thật)
-5. [Phần 5: Tương tác, Kiểm thử & Đánh giá kết quả](#5-sử-dụng-thành-quả-kiểm-thử-và-đánh-giá-kết-quả) *(Chi tiết: [docs/04-kiem-thu-va-danh-gia.md](docs/04-kiem-thu-va-danh-gia.md))*
-6. [Phần 6: Cấu trúc dự án & Quy trình đưa lên GitHub (Commit & Push)](#6-cấu-trúc-dự-án--quy-trình-đưa-lên-github)
+## TÌM HIỂU NỀN TẢNG MIT APP INVENTOR VÀ XÂY DỰNG ỨNG DỤNG ANDROID 3 MÀN HÌNH GIẢI PHƯƠNG TRÌNH BẬC NHẤT
 
----
+</div>
 
-## Ảnh Minh Chứng Thực Tế Ứng Dụng Trên Điện Thoại Android
+<br/>
 
-Bài toán được chọn là bài toán **siêu dễ, trực quan và quen thuộc**: **Giải phương trình bậc nhất $ax + b = 0$** (tự động kiểm tra dữ liệu đầu vào và biện luận đủ 3 trường hợp nghiệm). Dưới đây là ảnh chụp màn hình thực tế sau khi biên dịch file `.apk` từ MIT App Inventor và cài đặt trên điện thoại Android thật:
-
-| Màn hình 1: `Screen1` (Trang chủ) | Màn hình 2: `Screen_TacGia` (Tác giả) | Màn hình 3: `Screen_GiaiToan` (Giải toán) |
-| :---: | :---: | :---: |
-| <img src="images/screen1-trang-chu.jpg" width="240" alt="Screen 1 - Trang chủ" /> | <img src="images/screen2-tac-gia.jpg" width="240" alt="Screen 2 - Thông tin tác giả" /> | <img src="images/screen3-giai-toan.jpg" width="240" alt="Screen 3 - Giải toán" /> |
-| Thông báo bài toán + 2 nút: **Vào giải toán** & **Xem thông tin tác giả** | Hiển thị thông tin tác giả + nút **Quay lại màn hình chính** | Kiểm thử thực tế `a = 3`, `b = -9` → `x = 3.0000` |
-
-> **Dùng ngay mã nguồn MIT App Inventor:** Tải file [`app/GiaiPhuongTrinhBacNhat.aia`](app/GiaiPhuongTrinhBacNhat.aia) → mở <https://ai2.appinventor.mit.edu/> → chọn **Projects → Import project (.aia) from my computer** là mở được toàn bộ 3 màn hình + khối lệnh và bấm **Build → Android App (.apk)** ngay lập tức!  
-> Ngoài ra có thể mở trực tiếp file [`demo/index.html`](demo/index.html) trên trình duyệt để trải nghiệm nhanh giao diện và logic 3 màn hình.
+| Thông tin | Nội dung |
+| :--- | :--- |
+| **Sinh viên thực hiện** | Thành |
+| **Lớp** | K59KMT |
+| **Mã số sinh viên** | K235480106066 |
+| **Email** | `k235480106066@tnut.edu.vn` |
+| **Công cụ thực hiện** | MIT App Inventor 2 (<https://ai2.appinventor.mit.edu/>), Git & GitHub |
+| **Kho lưu trữ GitHub** | <https://github.com/k235480106066-bot/btapp1> |
+| **Tệp dự án nguồn (`.aia`)** | [`app/GiaiPhuongTrinhBacNhat.aia`](app/GiaiPhuongTrinhBacNhat.aia) |
 
 ---
 
-## 1. Hiểu Biết Về MIT App Inventor
+## LỜI MỞ ĐẦU
 
-### 1.1. MIT App Inventor là gì?
-**MIT App Inventor** là một nền tảng phát triển ứng dụng di động (chủ yếu cho **Android**, có hỗ trợ xem thử trên **iOS**) chạy hoàn toàn **trên trình duyệt web** (không cần cài IDE nặng như Android Studio). Nền tảng do Google khởi xướng và hiện được **Viện Công nghệ Massachusetts (MIT)** phát triển và duy trì miễn phí tại <https://ai2.appinventor.mit.edu/>.
+Trong bối cảnh phát triển mạnh mẽ của các thiết bị di động, nhu cầu tiếp cận và xây dựng ứng dụng Android một cách nhanh chóng ngày càng trở nên thiết yếu đối với sinh viên ngành kỹ thuật và công nghệ. Tuy nhiên, việc bắt đầu lập trình di động bằng các bộ công cụ truyền thống như Android Studio kết hợp Java/Kotlin thường đòi hỏi cấu hình máy tính cao và thời gian làm quen tương đối dài.
 
-Điểm đặc biệt nhất của MIT App Inventor là tư duy lập trình **No-code / Low-code trực quan bằng kéo-thả khối lệnh (Google Blockly)** — giống như ghép hình LEGO:
-- Không phải nhớ cú pháp phức tạp hay sợ lỗi thiếu dấu `;`, ngoặc `{}` như Java/Kotlin.
-- Chỉ cần kéo các thành phần giao diện (Nút bấm, Ô nhập chữ, Nhãn hiển thị...) vào màn hình, rồi lắp ghép các khối lệnh theo ngữ nghĩa tiếng Anh tự nhiên (`when btnGiai.Click do ...`).
+**MIT App Inventor** ra đời như một giải pháp lập trình trực quan trên nền tảng web, giúp người học dễ dàng thiết kế giao diện và xây dựng logic ứng dụng thông qua thao tác kéo – thả các khối lệnh. Bài báo cáo này trình bày tổng quan kiến thức về MIT App Inventor, hướng dẫn chi tiết từng bước xây dựng một ứng dụng Android gồm 3 màn hình giải bài toán cơ bản (*giải phương trình bậc nhất $ax + b = 0$*) theo hướng dễ tiếp cận cho người mới, giải thích cách sử dụng kết quả biên dịch (tệp `.apk` và mã QR), quy trình cài đặt trên máy ảo giả lập cũng như điện thoại Android thật, kết quả kiểm thử thực tế và quy trình quản lý mã nguồn trên GitHub.
 
-### 1.2. Hai khu vực làm việc cốt lõi
-Làm app trên MIT App Inventor chỉ xoay quanh **2 tab** duy nhất (nút chuyển ở góc trên bên phải):
+---
 
-| Khu vực | Vai trò | Ví dụ trong ứng dụng này |
+## MỤC LỤC
+
+- [CHƯƠNG 1. TỔNG QUAN VỀ MIT APP INVENTOR](#chương-1-tổng-quan-về-mit-app-inventor)
+  - [1.1. Khái niệm và nguồn gốc phát triển](#11-khái-niệm-và-nguồn-gốc-phát-triển)
+  - [1.2. Kiến trúc môi trường làm việc (Designer và Blocks)](#12-kiến-trúc-môi-trường-làm-việc-designer-và-blocks)
+  - [1.3. Các định dạng tệp trong MIT App Inventor](#13-các-định-dạng-tệp-trong-mit-app-inventor)
+  - [1.4. Đánh giá ưu điểm và hạn chế](#14-đánh-giá-ưu-điểm-và-hạn-chế)
+- [CHƯƠNG 2. HƯỚNG DẪN XÂY DỰNG ỨNG DỤNG ANDROID 3 MÀN HÌNH](#chương-2-hướng-dẫn-xây-dựng-ứng-dụng-android-3-màn-hình)
+  - [2.1. Phân tích bài toán và sơ đồ luồng hoạt động](#21-phân-tích-bài-toán-và-sơ-đồ-luồng-hoạt-động)
+  - [2.2. Hướng dẫn thiết kế giao diện (Chế độ Designer)](#22-hướng-dẫn-thiết-kế-giao-diện-chế-độ-designer)
+  - [2.3. Hướng dẫn lập trình khối lệnh (Chế độ Blocks)](#23-hướng-dẫn-lập-trình-khối-lệnh-chế-độ-blocks)
+  - [2.4. Xuất mã nguồn và biên dịch ứng dụng](#24-xuất-mã-nguồn-và-biên-dịch-ứng-dụng)
+- [CHƯƠNG 3. KẾT QUẢ BIÊN DỊCH (APK, QR) VÀ QUY TRÌNH CÀI ĐẶT](#chương-3-kết-quả-biên-dịch-apk-qr-và-quy-trình-cài-đặt)
+  - [3.1. Vai trò và công dụng của tệp APK](#31-vai-trò-và-công-dụng-của-tệp-apk)
+  - [3.2. Vai trò và phân loại mã QR trong MIT App Inventor](#32-vai-trò-và-phân-loại-mã-qr-trong-mit-app-inventor)
+  - [3.3. Cài đặt ứng dụng trên phần mềm giả lập Android (Máy ảo)](#33-cài-đặt-ứng-dụng-trên-phần-mềm-giả-lập-android-máy-ảo)
+  - [3.4. Cài đặt ứng dụng trên điện thoại Android thật](#34-cài-đặt-ứng-dụng-trên-điện-thoại-android-thật)
+- [CHƯƠNG 4. KẾT QUẢ THỰC NGHIỆM, KIỂM THỬ VÀ ĐÁNH GIÁ](#chương-4-kết-quả-thực-nghiệm-kiểm-thử-và-đánh-giá)
+  - [4.1. Minh chứng giao diện ứng dụng chạy thực tế trên điện thoại Android](#41-minh-chứng-giao-diện-ứng-dụng-chạy-thực-tế-trên-điện-thoại-android)
+  - [4.2. Kịch bản tương tác và kết quả kiểm thử](#42-kịch-bản-tương-tác-và-kết-quả-kiểm-thử)
+  - [4.3. Đánh giá thành quả và hướng phát triển](#43-đánh-giá-thành-quả-và-hướng-phát-triển)
+- [CHƯƠNG 5. TỔ CHỨC MÃ NGUỒN VÀ ĐƯA DỰ ÁN LÊN GITHUB](#chương-5-tổ-chức-mã-nguồn-và-đưa-dự-án-lên-github)
+- [KẾT LUẬN](#kết-luận)
+- [TÀI LIỆU THAM KHẢO VÀ PHỤ LỤC](#tài-liệu-tham-khảo-và-phụ-lục)
+
+---
+
+## CHƯƠNG 1. TỔNG QUAN VỀ MIT APP INVENTOR
+
+### 1.1. Khái niệm và nguồn gốc phát triển
+**MIT App Inventor** (<https://ai2.appinventor.mit.edu/>) là một nền tảng phát triển ứng dụng di động mã nguồn mở hoạt động hoàn toàn trên nền web (cloud-based), cho phép tạo ra các ứng dụng chạy thực tế trên hệ điều hành **Android** và hỗ trợ kiểm thử trên **iOS**. Nền tảng này được Google khởi xướng vào năm 2010 và hiện do **Viện Công nghệ Massachusetts (MIT)** quản lý, phát triển và cung cấp miễn phí.
+
+Thay vì phải viết mã nguồn văn bản theo cú pháp phức tạp, MIT App Inventor áp dụng mô hình lập trình hướng sự kiện (*event-driven programming*) kết hợp ngôn ngữ khối trực quan **Google Blockly**. Nhờ cơ chế lắp ghép từng khối lệnh giống như trò chơi xếp hình, người học không gặp các lỗi cú pháp phổ biến và có thể tập trung hoàn toàn vào tư duy thuật toán cũng như trải nghiệm người dùng.
+
+### 1.2. Kiến trúc môi trường làm việc (Designer và Blocks)
+Toàn bộ quá trình xây dựng ứng dụng trên MIT App Inventor được tách gọn thành **hai chế độ làm việc chính**, chuyển đổi dễ dàng ở góc trên bên phải màn hình:
+
+*Bảng 1.1. So sánh hai khu vực làm việc chính trong MIT App Inventor*
+
+| Chế độ | Thành phần cấu tạo | Chức năng chính |
 | :--- | :--- | :--- |
-| **Designer** *(Thiết kế)* | Kéo-thả giao diện và chỉnh thuộc tính (màu sắc, cỡ chữ, chiều rộng, căn lề). Gồm 4 cột: **Palette** (kho linh kiện) → **Viewer** (màn hình điện thoại mẫu) → **Components** (cây thành phần) → **Properties** (thuộc tính). | Kéo `Label` (hiển thị chữ), `TextBox` (ô nhập `a`, `b`), `Button` (nút bấm), `VerticalArrangement` / `HorizontalArrangement` (khung bố cục). |
-| **Blocks** *(Lập trình khối)* | Lắp ghép logic xử lý khi người dùng tương tác (bấm nút, chuyển màn hình, tính toán, kiểm tra điều kiện). | Kéo khối `when btnVaoGiaiToan.Click` gắn với `open another screen "Screen_GiaiToan"`; hoặc ghép `if - else if - else` để biện luận phương trình $ax + b = 0$. |
+| **Designer** *(Thiết kế giao diện)* | Gồm 4 khung từ trái sang phải: **Palette** (kho linh kiện), **Viewer** (màn hình mô phỏng), **Components** (cây quản lý thành phần), **Properties** (thuộc tính). | Cho phép kéo – thả các thành phần giao diện hiển thị (`Label`, `Button`, `TextBox`, `VerticalArrangement`, `HorizontalArrangement`...) và thành phần chạy ngầm (`TinyDB`, `Clock`, `Sensor`...) rồi tinh chỉnh màu sắc, cỡ chữ, kích thước và căn lề. |
+| **Blocks** *(Lập trình khối lệnh)* | Gồm 2 khung: **Blocks** (kho khối lệnh dựng sẵn và khối của từng thành phần) và **Viewer** (vùng lắp ghép logic). | Xây dựng hành vi xử lý của ứng dụng: phản hồi khi người dùng bấm nút (`when Button.Click`), chuyển đổi giữa các màn hình, kiểm tra dữ liệu đầu vào, thực hiện phép toán và cập nhật kết quả hiển thị. |
 
-### 1.3. Luồng chuyển màn hình trong ứng dụng
+### 1.3. Các định dạng tệp trong MIT App Inventor
+Trong quá trình phát triển và đóng gói ứng dụng, người dùng cần nắm rõ ba định dạng tệp cốt lõi:
+
+1. **Tệp `.aia` (App Inventor Archive):** Tệp mã nguồn dự án (cấu trúc nén ZIP), lưu giữ toàn bộ bố cục giao diện (`.scm`), logic khối lệnh (`.bky`), tệp cấu hình (`project.properties`) và tài nguyên đi kèm (`assets/`). Tệp này dùng để lưu trữ, nộp bài và nhập ngược lại vào MIT App Inventor để chỉnh sửa bất kỳ lúc nào.
+2. **Tệp `.apk` (Android Package Kit):** Tệp gói cài đặt hoàn chỉnh dành cho hệ điều hành Android sau khi biên dịch từ dự án.
+3. **Tệp `.aab` (Android App Bundle):** Tệp đóng gói theo chuẩn xuất bản hiện đại khi đưa ứng dụng lên kho ứng dụng Google Play Store.
+
+### 1.4. Đánh giá ưu điểm và hạn chế
+*Bảng 1.2. Đánh giá tổng quan về MIT App Inventor*
+
+| Ưu điểm nổi bật | Hạn chế cần lưu ý |
+| :--- | :--- |
+| - Miễn phí 100%, hoạt động trực tiếp trên trình duyệt web, không đòi hỏi máy tính cấu hình cao.<br>- Dễ học, dễ làm: người mới chỉ cần 15–30 phút là có thể tạo ứng dụng chạy thật.<br>- Hỗ trợ kiểm thử trực tiếp trên điện thoại theo thời gian thực thông qua **MIT AI2 Companion**.<br>- Tích hợp sẵn nhiều thành phần phần cứng (Camera, GPS, cảm biến, Bluetooth, lưu trữ cục bộ). | - Khả năng tùy biến giao diện và hiệu ứng đồ họa chuyên sâu còn hạn chế so với lập trình native (Kotlin/Java) hoặc Flutter/React Native.<br>- Chưa phù hợp với các dự án thương mại quy mô lớn cần kiến trúc đa tầng phức tạp hoặc tối ưu hiệu năng đồ họa cao. |
+
+---
+
+## CHƯƠNG 2. HƯỚNG DẪN XÂY DỰNG ỨNG DỤNG ANDROID 3 MÀN HÌNH
+
+### 2.1. Phân tích bài toán và sơ đồ luồng hoạt động
+Để minh họa rõ tính đơn giản, trực quan của MIT App Inventor đồng thời đáp ứng trọn vẹn yêu cầu đề bài, bài báo cáo lựa chọn bài toán quen thuộc: **Giải phương trình bậc nhất một ẩn $ax + b = 0$**.
+
+- **Đầu vào (Input):** Hai hệ số thực $a$ và $b$ do người dùng nhập từ bàn phím.
+- **Xử lý và biện luận:**
+  - Kiểm tra dữ liệu rỗng hoặc không phải định dạng số hợp lệ nhằm tránh lỗi chương trình.
+  - Nếu $a = 0$ và $b = 0$: Kết luận phương trình có **vô số nghiệm**.
+  - Nếu $a = 0$ và $b \neq 0$: Kết luận phương trình **vô nghiệm**.
+  - Nếu $a \neq 0$: Tính nghiệm duy nhất $x = -\dfrac{b}{a}$ (làm tròn 4 chữ số thập phân).
+- **Cấu trúc 3 màn hình và luồng điều hướng:**
 
 ```mermaid
 flowchart LR
-    S1["Màn hình 1: Screen1<br/>Thông báo bài toán ax + b = 0"]
+    S1["Màn hình 1: Screen1<br/>Thông báo bài toán ax + b = 0<br/>(2 nút điều hướng)"]
     S2["Màn hình 2: Screen_TacGia<br/>Thông tin tác giả"]
     S3["Màn hình 3: Screen_GiaiToan<br/>Nhập a, b -> Bấm Giải -> Output"]
 
-    S1 -- "Bấm nút: Xem thông tin tác giả" --> S2
-    S1 -- "Bấm nút: Vào giải toán" --> S3
-    S2 -- "Bấm nút: Quay lại (close screen)" --> S1
-    S3 -- "Bấm nút: Quay lại (close screen)" --> S1
+    S1 -- "Nhấn: XEM THÔNG TIN TÁC GIẢ" --> S2
+    S1 -- "Nhấn: VÀO GIẢI TOÁN" --> S3
+    S2 -- "Nhấn: QUAY LẠI (close screen)" --> S1
+    S3 -- "Nhấn: QUAY LẠI (close screen)" --> S1
 ```
 
-### 1.4. Ưu điểm và hạn chế
-- **Ưu điểm:** Miễn phí 100%, chạy trên mọi máy tính yếu chỉ cần trình duyệt; học trong 15–30 phút là làm được app chạy thật trên điện thoại; kiểm thử tức thì qua mã QR (**MIT AI2 Companion**); hỗ trợ sẵn cảm biến, GPS, Camera, TinyDB, Web API...
-- **Hạn chế:** Giao diện chưa linh hoạt sâu như Flutter/React Native/Kotlin native; ít phù hợp cho dự án doanh nghiệp quy mô rất lớn hoặc đồ họa 3D phức tạp.
+*Hình 2.1. Sơ đồ luồng chuyển đổi giữa 3 màn hình trong ứng dụng*
 
----
+### 2.2. Hướng dẫn thiết kế giao diện (Chế độ Designer)
 
-## 2. Hướng Dẫn Tạo Ứng Dụng 3 Màn Hình Bằng MIT App Inventor
+Để người mới dễ dàng làm theo từ đầu, quy trình khởi tạo chỉ gồm 4 thao tác đơn giản:
 
-> **Mục tiêu trình bày:** Ai chưa từng lập trình mobile cũng chỉ mất **10–15 phút** là tự tạo xong ứng dụng này! Xem bản hướng dẫn chi tiết kèm bảng thuộc tính từng component tại [docs/02-huong-dan-tao-app-3-man-hinh.md](docs/02-huong-dan-tao-app-3-man-hinh.md).
+1. **Khởi tạo dự án:** Truy cập <https://ai2.appinventor.mit.edu/>, đăng nhập bằng tài khoản Google → chọn **Projects → Start new project** → đặt tên `GiaiPhuongTrinhBacNhat` → nhấn **OK**.
+2. **Tạo bổ sung màn hình:** Mặc định hệ thống có sẵn `Screen1`. Nhấn nút **Add Screen...** trên thanh công cụ để tạo thêm hai màn hình đặt tên là `Screen_TacGia` và `Screen_GiaiToan`.
+3. **Kéo – thả linh kiện và đổi tên (`Rename`):** Đặt tên theo tiền tố chuẩn (`va` cho *VerticalArrangement*, `ha` cho *HorizontalArrangement*, `lbl` cho *Label*, `txt` cho *TextBox*, `btn` cho *Button*) giúp việc ghép khối ở bước sau cực kỳ trực quan.
 
-### Bước 1: Tạo tài khoản và khởi tạo dự án (1 phút)
-1. Truy cập <https://ai2.appinventor.mit.edu/> và đăng nhập bằng **tài khoản Google (Gmail)**.
-2. Chọn **Projects → Start new project**, đặt tên `GiaiPhuongTrinhBacNhat` (viết liền không dấu) → bấm **OK**.
+*Bảng 2.1. Bảng thiết kế các thành phần giao diện của cả 3 màn hình*
 
-### Bước 2: Thiết kế Màn hình 1 — `Screen1` (Trang chủ thông báo bài toán)
-- **Tab Designer:**
-  1. Kéo `VerticalArrangement` (`vaHeader`) cho phần tiêu đề xanh dương, đặt bên trong 2 `Label` (`lblAppTitle`: `"GIẢI PHƯƠNG TRÌNH BẬC NHẤT"` và `lblSubTitle`).
-  2. Kéo `VerticalArrangement` (`vaCardBaiToan`, nền trắng, `Width = 90%`) chứa `lblTieuDeBaiToan`, `lblCongThuc` (`"ax + b = 0"`) và `lblMoTaBaiToan` giải thích cách giải.
-  3. Kéo 2 nút `Button` đặt tên rõ ràng:
-     - `btnVaoGiaiToan` — Text: `"VÀO GIẢI TOÁN"`
-     - `btnXemTacGia` — Text: `"XEM THÔNG TIN TÁC GIẢ"`
-- **Tab Blocks:** Chỉ cần ghép **2 cụm khối** siêu ngắn:
-  ```text
-  when btnVaoGiaiToan.Click
-  do   open another screen screenName "Screen_GiaiToan"
-
-  when btnXemTacGia.Click
-  do   open another screen screenName "Screen_TacGia"
-  ```
-
-### Bước 3: Tạo Màn hình 2 — `Screen_TacGia` (Thông tin tác giả)
-1. Trên thanh công cụ phía trên, bấm **Add Screen...** → nhập tên `Screen_TacGia` → **OK**.
-2. **Tab Designer:** Kéo `VerticalArrangement` tiêu đề, một `Label` (`lblInfoTacGia`) ghi đầy đủ Họ tên, Lớp, MSSV, Trường, Email, GitHub và một nút `btnQuayLai` (`"QUAY LẠI MÀN HÌNH CHÍNH"`).
-3. **Tab Blocks:** Chỉ cần **1 cụm khối**:
-   ```text
-   when btnQuayLai.Click
-   do   close screen
-   ```
-   *(Mẹo hay: Dùng `close screen` thay vì `open another screen "Screen1"` giúp không bị chồng nhiều màn hình trong bộ nhớ RAM điện thoại!)*
-
-### Bước 4: Tạo Màn hình 3 — `Screen_GiaiToan` (Nhập input, nút giải, output)
-1. Bấm **Add Screen...** → nhập tên `Screen_GiaiToan` → **OK**.
-2. **Tab Designer:**
-   - **Phần Input:** 2 nhãn `Label` (`Nhập hệ số a:`, `Nhập hệ số b:`) và 2 ô nhập `TextBox` (`txtA`, `txtB`).
-   - **Phần Nút bấm:** Đặt `HorizontalArrangement` chứa nút `btnGiai` (`"GIẢI TOÁN"`) và nút `btnLamMoi` (`"LÀM MỚI"`).
-   - **Phần Output:** Đặt `VerticalArrangement` nền xanh nhạt (`#ECFDF5`) chứa `lblTieuDeKQ` và `lblKetQua` để hiển thị nghiệm.
-   - Cuối cùng thêm nút `btnQuayLai`.
-3. **Tab Blocks:** Lắp khối `when btnGiai.Click` theo đúng tư duy đời thực:
-   ```text
-   when btnGiai.Click
-   do
-     if (is empty? trim(txtA.Text)) or (is empty? trim(txtB.Text))
-       then set lblKetQua.Text to "⚠️ Vui lòng nhập đầy đủ cả hai hệ số a và b!"
-     else if (not is a number? trim(txtA.Text)) or (not is a number? trim(txtB.Text))
-       then set lblKetQua.Text to "❌ Lỗi: Hệ số a và b phải là số hợp lệ (ví dụ: 2, -5, 3.5)."
-     else
-       if trim(txtA.Text) = 0
-         then if trim(txtB.Text) = 0
-                then set lblKetQua.Text to "ℹ️ Phương trình: 0x + 0 = 0 → VÔ SỐ NGHIỆM."
-                else set lblKetQua.Text to join("ℹ️ Phương trình: 0x + (", trim(txtB.Text), ") = 0 → VÔ NGHIỆM.")
-         else
-           set lblKetQua.Text to join("✅ Phương trình: ", trim(txtA.Text), "x + (", trim(txtB.Text), ") = 0\nNghiệm duy nhất: x = -b / a = ", format as decimal( (-trim(txtB.Text)) / trim(txtA.Text), 4 ))
-   ```
-   Và 2 khối phụ cho nút `btnLamMoi` (xóa rỗng `txtA`, `txtB`, đặt lại `lblKetQua`) và `btnQuayLai` (`close screen`).
-
-### Bước 5: Xuất file `.aia` và biên dịch ra file `.apk` + Mã QR
-- **Lưu mã nguồn dự án (`.aia`):** Chọn **Projects → Export selected project (.aia) to my computer** (chính là file [`app/GiaiPhuongTrinhBacNhat.aia`](app/GiaiPhuongTrinhBacNhat.aia) trong repo này).
-- **Biên dịch ứng dụng Android (`.apk` + QR):** Chọn menu **Build → Android App (.apk)** → chờ thanh tiến trình chạy đến `100%` (khoảng 20–40 giây) → màn hình sẽ hiện ra **1 mã QR** và nút **Download .apk now**.
-
----
-
-## 3. Kết Quả Build: File APK và Mã QR Dùng Để Làm Gì?
-
-### 3.1. File `.apk` dùng để làm gì?
-**APK** *(Android Package Kit)* là tệp gói cài đặt hoàn chỉnh của một ứng dụng Android (tương tự file `.exe` / `.msi` trên Windows). Khi có file `GiaiPhuongTrinhBacNhat.apk`, ta dùng để:
-1. **Cài trực tiếp lên điện thoại Android thật** (chép qua cáp USB, Google Drive, Zalo, hoặc tải trực tiếp từ trình duyệt).
-2. **Cài vào máy ảo giả lập Android trên máy tính** (LDPlayer, BlueStacks, NoxPlayer, Android Studio Emulator) để chạy thử và quay/chụp báo cáo ngay cả khi không có máy Android.
-3. **Lưu trữ lâu dài, chia sẻ cho giảng viên / bạn bè** hoặc đính kèm vào **GitHub Releases** để bất kỳ ai cũng có thể tải về dùng độc lập mà **không cần** ứng dụng MIT AI2 Companion nữa.
-
-### 3.2. Mã QR dùng để làm gì?
-Trong MIT App Inventor có **2 loại mã QR** cần phân biệt rõ:
-
-| Loại mã QR | Vị trí tạo | Mục đích sử dụng | Thời hạn |
+| Màn hình | Thành phần chính | Loại Component | Vai trò và thuộc tính nổi bật |
 | :--- | :--- | :--- | :--- |
-| **QR khi Build (`Build → Android App (.apk)`)** | Sau khi biên dịch xong APK | Dùng camera điện thoại Android (hoặc trình quét QR trong MIT AI2 Companion) quét để **mở link tải trực tiếp file `.apk`** về máy và cài đặt ngay — không cần cắm dây cáp hay gửi file qua máy tính. | **Tạm thời ~2 giờ** trên server MIT (sau 2 giờ link hết hạn, cần dùng file `.apk` đã tải về máy). |
-| **QR khi Connect (`Connect → AI Companion`)** | Trong lúc đang thiết kế app | Quét bằng ứng dụng **MIT AI2 Companion** trên điện thoại (cùng Wi-Fi với máy tính) để **xem thử app trực tiếp theo thời gian thực** (sửa nút trên web là điện thoại đổi ngay lập tức), không cài thành app riêng. | Chỉ dùng trong phiên kết nối hiện tại. |
+| **`Screen1`** *(Màn hình 1)* | `vaHeader`, `lblAppTitle`, `lblSubTitle` | `VerticalArrangement`, `Label` | Thanh tiêu đề nền xanh dương (`#1E40AF`), chữ trắng in đậm, căn giữa. |
+| | `vaCardBaiToan`, `lblTieuDeBaiToan`, `lblCongThuc`, `lblMoTaBaiToan` | `VerticalArrangement`, `Label` | Thẻ thông báo bài toán `ax + b = 0` trên nền trắng (`Width = 90%`), trình bày 3 trường hợp nghiệm. |
+| | `btnVaoGiaiToan` | `Button` | Nút bo tròn (`Shape = Rounded`), nền `#2563EB`, mở màn hình giải toán. |
+| | `btnXemTacGia` | `Button` | Nút bo tròn, nền `#0F766E`, mở màn hình thông tin tác giả. |
+| **`Screen_TacGia`** *(Màn hình 2)* | `vaHeaderTG`, `lblHeaderTG` | `VerticalArrangement`, `Label` | Tiêu đề *"THÔNG TIN TÁC GIẢ"* nền xanh ngọc (`#0F766E`). |
+| | `vaCardTacGia`, `lblInfoTacGia` | `VerticalArrangement`, `Label` | Hiển thị đầy đủ Họ tên, Lớp, MSSV, Trường, Email, GitHub và mô tả bài tập. |
+| | `btnQuayLai` | `Button` | Nút bo tròn màu xám đậm (`#475569`) quay về trang chủ. |
+| **`Screen_GiaiToan`** *(Màn hình 3)* | `vaInput`, `lblNhapA`, `txtA`, `lblNhapB`, `txtB` | `VerticalArrangement`, `Label`, `TextBox` | Khu vực nhập liệu cho hệ số `a` và `b` (có gợi ý `Hint`, hỗ trợ nhập số âm và số thập phân). |
+| | `haButtons`, `btnGiai`, `btnLamMoi` | `HorizontalArrangement`, `Button` | Hàng ngang chứa nút **GIẢI TOÁN** (`#2563EB`) và nút **LÀM MỚI** (`#D97706`). |
+| | `vaOutput`, `lblTieuDeKQ`, `lblKetQua` | `VerticalArrangement`, `Label` | Khung hiển thị kết quả đầu ra trên nền xanh nhạt (`#ECFDF5`). |
+| | `btnQuayLai` | `Button` | Nút quay lại màn hình chính (`Screen1`). |
+
+### 2.3. Hướng dẫn lập trình khối lệnh (Chế độ Blocks)
+
+Chuyển sang tab **Blocks** ở góc trên bên phải để lắp ghép logic cho từng màn hình. Nhờ cấu trúc tiếng Anh gần gũi, ngay cả người chưa biết lập trình cũng có thể đọc hiểu ngay lập tức:
+
+#### a) Màn hình 1 (`Screen1`) — Điều hướng sang 2 màn hình chức năng
+```text
+when btnVaoGiaiToan.Click
+do
+    open another screen (screenName: "Screen_GiaiToan")
+
+when btnXemTacGia.Click
+do
+    open another screen (screenName: "Screen_TacGia")
+```
+
+#### b) Màn hình 2 (`Screen_TacGia`) — Đóng màn hình phụ để trở về trang chủ
+```text
+when btnQuayLai.Click
+do
+    close screen
+```
+*(Ghi chú kỹ thuật: Sử dụng khối `close screen` thay vì gọi lại `open another screen "Screen1"` giúp tránh tình trạng chồng lặp nhiều màn hình trong bộ nhớ RAM của thiết bị Android.)*
+
+#### c) Màn hình 3 (`Screen_GiaiToan`) — Kiểm tra dữ liệu và biện luận phương trình
+```text
+when btnGiai.Click
+do
+    if (is empty? trim(txtA.Text)) or (is empty? trim(txtB.Text))
+    then
+        set lblKetQua.Text to "⚠️ Vui lòng nhập đầy đủ cả hai hệ số a và b!"
+    else if (not is a number? trim(txtA.Text)) or (not is a number? trim(txtB.Text))
+    then
+        set lblKetQua.Text to "❌ Lỗi: Hệ số a và b phải là số hợp lệ (ví dụ: 2, -5, 3.5)."
+    else
+        if trim(txtA.Text) = 0
+        then
+            if trim(txtB.Text) = 0
+            then set lblKetQua.Text to "ℹ️ Phương trình: 0x + 0 = 0\nKết luận: Phương trình có VÔ SỐ NGHIỆM (đúng với mọi x)."
+            else set lblKetQua.Text to join("ℹ️ Phương trình: 0x + (", trim(txtB.Text), ") = 0\nKết luận: Phương trình VÔ NGHIỆM.")
+        else
+            set lblKetQua.Text to join(
+                "✅ Phương trình: ", trim(txtA.Text), "x + (", trim(txtB.Text), ") = 0\nNghiệm duy nhất: x = -b / a = ",
+                format as decimal( (-trim(txtB.Text)) / trim(txtA.Text), 4 )
+            )
+
+when btnLamMoi.Click
+do
+    set txtA.Text to ""
+    set txtB.Text to ""
+    set lblKetQua.Text to "Kết quả sẽ hiển thị tại đây sau khi bấm GIẢI TOÁN..."
+
+when btnQuayLai.Click
+do
+    close screen
+```
+
+### 2.4. Xuất mã nguồn và biên dịch ứng dụng
+- **Lưu tệp dự án nguồn (`.aia`):** Chọn **Projects → Export selected project (.aia) to my computer** để tải tệp [`GiaiPhuongTrinhBacNhat.aia`](app/GiaiPhuongTrinhBacNhat.aia).
+- **Biên dịch ra ứng dụng Android (`.apk` và mã QR):** Chọn **Build → Android App (.apk)**. Sau khoảng 20–40 giây biên dịch trên máy chủ MIT, màn hình hiển thị đồng thời **một mã QR** và nút **Download .apk now**.
 
 ---
 
-## 4. Cài Đặt Ứng Dụng Lên Máy Ảo Android Và Điện Thoại Thật
+## CHƯƠNG 3. KẾT QUẢ BIÊN DỊCH (APK, QR) VÀ QUY TRÌNH CÀI ĐẶT
 
-*(Xem hướng dẫn đầy đủ kèm mẹo xử lý lỗi tại [docs/03-apk-qr-va-cai-dat.md](docs/03-apk-qr-va-cai-dat.md))*
+### 3.1. Vai trò và công dụng của tệp APK
+Tệp `GiaiPhuongTrinhBacNhat.apk` thu được sau khi biên dịch là gói cài đặt độc lập cho hệ điều hành Android (tương tự tệp `.exe`/`.msi` trên Windows). Tệp này được sử dụng cho các mục đích sau:
+1. **Cài đặt trực tiếp lên điện thoại Android thật** để chạy độc lập như các ứng dụng thương mại, không cần kết nối lại với trình duyệt hay ứng dụng MIT AI2 Companion.
+2. **Cài đặt vào máy ảo giả lập Android trên máy tính** phục vụ việc kiểm thử giao diện, chạy mô phỏng và trình chiếu báo cáo.
+3. **Lưu trữ phiên bản và chia sẻ** cho giảng viên hoặc người dùng khác tải về cài đặt (qua Google Drive, Zalo hoặc mục GitHub Releases).
 
-### 4.1. Cài đặt app chạy mô phỏng APK (máy ảo Android trên Windows)
-Ta có thể chọn một trong các phần mềm giả lập phổ biến và nhẹ như **LDPlayer**, **BlueStacks**, **NoxPlayer**, hoặc **Android Studio Emulator**:
-1. **Cài đặt máy ảo:** Tải và cài đặt **LDPlayer 9** (hoặc **BlueStacks 5**) trên Windows, sau đó khởi động máy ảo Android.
-2. **Cài file `.apk` vào máy ảo** (chọn 1 trong 3 cách siêu nhanh):
-   - **Cách 1 (Kéo-thả — dễ nhất):** Mở thư mục chứa file `GiaiPhuongTrinhBacNhat.apk`, giữ chuột kéo thẳng file thả vào màn hình máy ảo Android → máy ảo tự động cài đặt trong 3–5 giây.
-   - **Cách 2 (Nút APK trên thanh công cụ):** Nhấn biểu tượng **Install APK** (phím tắt `Ctrl + 3` trên LDPlayer hoặc `Ctrl + Shift + B` trên BlueStacks) → chọn file `.apk`.
-   - **Cách 3 (Dòng lệnh ADB với Android Studio Emulator):**
-     ```bash
-     adb install GiaiPhuongTrinhBacNhat.apk
-     ```
-3. Sau khi biểu tượng **GiaiPTBacNhat** xuất hiện trên màn hình chính máy ảo, nhấp vào để mở và sử dụng như điện thoại thật.
+### 3.2. Vai trò và phân loại mã QR trong MIT App Inventor
+Trong MIT App Inventor tồn tại hai loại mã QR với mục đích hoàn toàn khác nhau:
 
-### 4.2. Cài đặt trên điện thoại Android thật
-1. **Lấy file cài đặt:**
-   - **Cách nhanh nhất (Quét QR):** Sau khi bấm `Build → Android App (.apk)` trên MIT App Inventor, dùng điện thoại Android quét mã QR hiện trên màn hình để tải file `.apk`.
-   - **Hoặc gửi file `.apk`:** Tải file `.apk` về máy tính rồi gửi sang điện thoại qua cáp USB / Google Drive / Zalo.
-2. **Cấp quyền cài đặt nguồn ngoài CH Play:**
-   - Nhấn mở file `GiaiPhuongTrinhBacNhat.apk` trong thư mục *Tải xuống (Downloads)*.
-   - Nếu Android hỏi quyền, chọn **Cài đặt (Settings) → Cho phép từ nguồn này (Allow from this source)**.
-   - Nếu Google Play Protect hiện cảnh báo ứng dụng chưa phát hành trên CH Play, chọn **Chi tiết khác (More details) → Vẫn cài đặt (Install anyway)** (vì đây là ứng dụng do chính mình tự build từ MIT App Inventor).
-3. Nhấn **Cài đặt (Install)** → chờ vài giây → nhấn **Mở (Open)** để chạy ứng dụng.
+*Bảng 3.1. Phân biệt mã QR khi Build APK và mã QR khi Connect AI Companion*
+
+| Tiêu chí | Mã QR khi `Build → Android App (.apk)` | Mã QR khi `Connect → AI Companion` |
+| :--- | :--- | :--- |
+| **Bản chất** | Chứa đường dẫn URL trỏ tới tệp `.apk` vừa biên dịch trên máy chủ MIT. | Chứa mã phiên kết nối trực tiếp giữa trình duyệt máy tính và ứng dụng *MIT AI2 Companion* trên điện thoại. |
+| **Công dụng** | Dùng điện thoại Android quét để **tải về và cài đặt ứng dụng độc lập** mà không cần cắm cáp USB hay truyền tệp thủ công. | Dùng để **xem trước trực tiếp (live preview)** trong lúc đang thiết kế; mọi thay đổi trên web cập nhật tức thì trên điện thoại. |
+| **Thời hạn sử dụng** | **Khoảng 2 giờ** (sau 2 giờ liên kết tạm hết hạn; cần tải sẵn tệp `.apk` về máy tính để lưu lâu dài). | Chỉ duy trì trong phiên thiết kế hiện tại khi hai thiết bị còn kết nối. |
+
+### 3.3. Cài đặt ứng dụng trên phần mềm giả lập Android (Máy ảo)
+Để mô phỏng và chạy tệp `.apk` trên máy tính Windows, có thể sử dụng các phần mềm giả lập phổ biến như **LDPlayer 9**, **BlueStacks 5** hoặc **Android Studio Emulator (AVD)**:
+
+1. **Bước 1 — Cài đặt phần mềm giả lập:** Tải và cài đặt LDPlayer 9 (<https://www.ldplayer.net/>) hoặc BlueStacks 5 (<https://www.bluestacks.com/>) trên Windows, sau đó khởi động máy ảo Android.
+2. **Bước 2 — Cài tệp `.apk` vào máy ảo** (chọn một trong ba cách):
+   - *Cách 1 (Kéo – thả trực tiếp):* Giữ chuột kéo tệp `GiaiPhuongTrinhBacNhat.apk` từ Windows Explorer thả thẳng vào màn hình máy ảo; hệ thống sẽ tự động cài đặt trong vài giây.
+   - *Cách 2 (Công cụ Install APK):* Nhấn biểu tượng **APK** trên thanh công cụ bên phải máy ảo (`Ctrl + 3` ở LDPlayer hoặc `Ctrl + Shift + B` ở BlueStacks) và chọn tệp `.apk`.
+   - *Cách 3 (Dòng lệnh ADB với Android Studio Emulator):* Chạy lệnh `adb install GiaiPhuongTrinhBacNhat.apk`.
+3. **Bước 3 — Chạy thử:** Mở biểu tượng ứng dụng **GiaiPTBacNhat** trên màn hình chính máy ảo để tương tác.
+
+### 3.4. Cài đặt ứng dụng trên điện thoại Android thật
+1. **Bước 1 — Tải tệp `.apk` về điện thoại:** Quét trực tiếp mã QR ngay sau khi hoàn tất lệnh `Build → Android App (.apk)` trên MIT App Inventor, hoặc sao chép tệp `.apk` từ máy tính sang điện thoại qua cáp USB / Google Drive / Zalo.
+2. **Bước 2 — Cấp quyền cài đặt ngoài Google Play:** Mở tệp `GiaiPhuongTrinhBacNhat.apk` trong thư mục *Tải xuống (Downloads)*. Khi hệ thống yêu cầu cấp quyền, chọn **Cài đặt (Settings) → Cho phép từ nguồn này (Allow from this source)**.
+3. **Bước 3 — Xác nhận cài đặt:** Nhấn **Cài đặt (Install)**. Nếu Google Play Protect hiện cảnh báo ứng dụng tự biên dịch chưa phát hành trên CH Play, chọn **Chi tiết khác (More details) → Vẫn cài đặt (Install anyway)**. Sau khi cài đặt hoàn tất, nhấn **Mở (Open)** để sử dụng.
 
 ---
 
-## 5. Sử Dụng Thành Quả: Kiểm Thử Và Đánh Giá Kết Quả
+## CHƯƠNG 4. KẾT QUẢ THỰC NGHIỆM, KIỂM THỬ VÀ ĐÁNH GIÁ
 
-*(Xem báo cáo chi tiết từng bước tương tác tại [docs/04-kiem-thu-va-danh-gia.md](docs/04-kiem-thu-va-danh-gia.md))*
+### 4.1. Minh chứng giao diện ứng dụng chạy thực tế trên điện thoại Android
 
-### 5.1. Kịch bản tương tác & bảng kết quả kiểm thử (Test Cases)
+Ứng dụng được xuất từ tệp dự án [`app/GiaiPhuongTrinhBacNhat.aia`](app/GiaiPhuongTrinhBacNhat.aia), biên dịch sang tệp `.apk` trên MIT App Inventor và cài đặt thành công trên điện thoại Android thật. Kết quả hiển thị trực quan của cả 3 màn hình được ghi nhận như sau:
 
-| STT | Màn hình / Thao tác | Dữ liệu đầu vào (Input) | Kết quả mong đợi (Expected Output) | Kết quả thực tế | Trạng thái |
+| Hình 4.1. Màn hình 1 (`Screen1`) | Hình 4.2. Màn hình 2 (`Screen_TacGia`) | Hình 4.3. Màn hình 3 (`Screen_GiaiToan`) |
+| :---: | :---: | :---: |
+| <img src="images/screen1-trang-chu.jpg" width="245" alt="Hình 4.1 - Màn hình 1 Trang chủ" /> | <img src="images/screen2-tac-gia.jpg" width="245" alt="Hình 4.2 - Màn hình 2 Thông tin tác giả" /> | <img src="images/screen3-giai-toan.jpg" width="245" alt="Hình 4.3 - Màn hình 3 Giải toán" /> |
+| Hiển thị thông báo bài toán `ax + b = 0` và 2 nút bấm điều hướng rõ ràng | Hiển thị đầy đủ thông tin sinh viên thực hiện và nút quay lại trang chủ | Thử nghiệm thực tế nhập `a = 3`, `b = -9` và nhận kết quả chính xác `x = 3.0000` |
+
+### 4.2. Kịch bản tương tác và kết quả kiểm thử
+
+Sau khi cài đặt thành công, tiến hành tương tác trực tiếp qua các thao tác chuyển màn hình, nhập các bộ hệ số biên và dữ liệu ngoại lệ để kiểm chứng tính ổn định của ứng dụng.
+
+*Bảng 4.1. Tổng hợp kết quả kiểm thử các tình huống sử dụng (Test Cases)*
+
+| Mã TC | Chức năng / Tình huống kiểm thử | Dữ liệu đầu vào (Input) | Kết quả kỳ vọng (Expected Output) | Kết quả thực tế ghi nhận | Trạng thái |
 | :---: | :--- | :--- | :--- | :--- | :---: |
-| 1 | `Screen1`: Bấm **XEM THÔNG TIN TÁC GIẢ** | *(Không)* | Chuyển sang `Screen_TacGia`, hiện thông tin sinh viên Thành (K59KMT - K235480106066) | Hiển thị đúng, bấm **QUAY LẠI** về `Screen1` mượt mà | Đạt |
-| 2 | `Screen1`: Bấm **VÀO GIẢI TOÁN** | *(Không)* | Chuyển sang `Screen_GiaiToan` | Mở đúng giao diện nhập `a`, `b` | Đạt |
-| 3 | `Screen_GiaiToan`: Nghiệm nguyên dương *(ảnh minh chứng thực tế)* | `a = 3`, `b = -9` | `✅ Phương trình: 3x + (-9) = 0` → `x = 3.0000` | Đúng tuyệt đối (`3.0000`) | Đạt |
-| 4 | `Screen_GiaiToan`: Nghiệm thập phân âm | `a = 3`, `b = 5` | `✅ Phương trình: 3x + (5) = 0` → `x = -1.6667` | Làm tròn 4 chữ số thập phân chuẩn (`-1.6667`) | Đạt |
-| 5 | `Screen_GiaiToan`: Phương trình vô nghiệm | `a = 0`, `b = 7` | `ℹ️ Phương trình: 0x + (7) = 0` → `VÔ NGHIỆM` | Không bị lỗi chia cho 0, kết luận chính xác | Đạt |
-| 6 | `Screen_GiaiToan`: Phương trình vô số nghiệm | `a = 0`, `b = 0` | `ℹ️ Phương trình: 0x + 0 = 0` → `VÔ SỐ NGHIỆM` | Kết luận chính xác | Đạt |
-| 7 | `Screen_GiaiToan`: Bỏ trống input | `a = ""`, `b = "4"` | `⚠️ Vui lòng nhập đầy đủ cả hai hệ số a và b!` | Bắt lỗi hợp lệ, không crash app | Đạt |
-| 8 | `Screen_GiaiToan`: Nhập chữ cái sai định dạng | `a = "abc"`, `b = "2"` | `❌ Lỗi: Hệ số a và b phải là số hợp lệ...` | Bắt lỗi hợp lệ, không crash app | Đạt |
-| 9 | `Screen_GiaiToan`: Bấm **LÀM MỚI** | Đang có số trong `txtA`, `txtB` | Xóa trắng 2 ô nhập, đặt lại khung kết quả | Hoạt động chính xác | Đạt |
+| **TC01** | Chuyển từ `Screen1` sang `Screen_TacGia` và quay lại | Bấm nút **XEM THÔNG TIN TÁC GIẢ** → **QUAY LẠI** | Hiển thị đúng thông tin tác giả (Thành – K59KMT – K235480106066) và trở về `Screen1` | Chuyển trang mượt, đúng nội dung *(Hình 4.2)* | **Đạt** |
+| **TC02** | Chuyển từ `Screen1` sang `Screen_GiaiToan` | Bấm nút **VÀO GIẢI TOÁN** | Mở giao diện nhập liệu `txtA`, `txtB`, nút giải và khung output | Mở đúng giao diện yêu cầu | **Đạt** |
+| **TC03** | Giải nghiệm nguyên dương *(đã chụp minh chứng)* | `a = 3`, `b = -9` | `✅ Phương trình: 3x + (-9) = 0` → `x = 3.0000` | Hiển thị chính xác `x = 3.0000` *(Hình 4.3)* | **Đạt** |
+| **TC04** | Giải nghiệm nguyên âm | `a = 4`, `b = 8` | `✅ Phương trình: 4x + (8) = 0` → `x = -2.0000` | Hiển thị chính xác `x = -2.0000` | **Đạt** |
+| **TC05** | Giải nghiệm thập phân vô hạn tuần hoàn | `a = 3`, `b = 5` | `✅ Phương trình: 3x + (5) = 0` → `x = -1.6667` | Làm tròn chuẩn 4 chữ số thập phân (`-1.6667`) | **Đạt** |
+| **TC06** | Trường hợp đặc biệt: Vô nghiệm | `a = 0`, `b = 7` | `ℹ️ Phương trình: 0x + (7) = 0` → `VÔ NGHIỆM` | Xử lý an toàn, không lỗi chia cho 0 | **Đạt** |
+| **TC07** | Trường hợp đặc biệt: Vô số nghiệm | `a = 0`, `b = 0` | `ℹ️ Phương trình: 0x + 0 = 0` → `VÔ SỐ NGHIỆM` | Kết luận chính xác | **Đạt** |
+| **TC08** | Kiểm tra ngoại lệ: Bỏ trống ô nhập | `a = ""`, `b = "4"` | Cảnh báo yêu cầu nhập đầy đủ cả hai hệ số `a` và `b` | Hiện cảnh báo đúng, không văng ứng dụng | **Đạt** |
+| **TC09** | Kiểm tra ngoại lệ: Nhập ký tự không phải số | `a = "abc"`, `b = "2"` | Thông báo lỗi dữ liệu đầu vào không phải số hợp lệ | Bắt lỗi chính xác, không văng ứng dụng | **Đạt** |
+| **TC10** | Nút xóa nhanh dữ liệu (**LÀM MỚI**) | Đang có giá trị trong `txtA`, `txtB` | Xóa trống hai ô nhập và khôi phục dòng nhắc kết quả mặc định | Hoạt động đúng yêu cầu | **Đạt** |
 
-### 5.2. Đánh giá thành quả
-- **Đáp ứng yêu cầu đề bài:** Đầy đủ 100% yêu cầu gồm 3 màn hình rõ ràng (`Screen1`, `Screen_TacGia`, `Screen_GiaiToan`), 2 nút điều hướng từ trang chủ, nhập được input, bấm nút giải và hiển thị output trực quan.
-- **Độ chính xác & ổn định:** Xử lý trọn vẹn mọi trường hợp đặc biệt ($a=0, b=0$; $a=0, b\neq 0$; số âm; số thập phân; để trống; nhập chữ) mà không xảy ra lỗi chia cho 0 hay văng ứng dụng.
-- **Trải nghiệm người dùng (UI/UX):** Bố cục chia thẻ (Card) gọn gàng, màu sắc tương phản dễ nhìn, cỡ chữ lớn dễ bấm trên cả máy ảo và điện thoại thật.
-- **Hướng phát triển thêm:** Có thể mở rộng thêm màn hình giải phương trình bậc hai $ax^2 + bx + c = 0$, lưu lịch sử các phép tính bằng `TinyDB`, và bổ sung biểu đồ minh họa đường thẳng $y = ax + b$.
+### 4.3. Đánh giá thành quả và hướng phát triển
+- **Ưu điểm đạt được:**
+  - Hoàn thiện 100% các hạng mục đề bài yêu cầu với tỷ lệ kiểm thử đạt **10/10 Test Cases**.
+  - Giao diện chạy trên điện thoại Android thật hiển thị sắc nét, bố cục dạng thẻ rõ ràng, màu sắc tương phản tốt, cỡ chữ và nút bấm lớn thuận tiện cho thao tác cảm ứng.
+  - Đã xử lý đầy đủ các trường hợp biên (chia cho 0, nhập thiếu, nhập sai định dạng, khoảng trắng thừa) và tối ưu bộ nhớ khi chuyển màn hình bằng `close screen`.
+- **Hạn chế nhỏ và hướng mở rộng:**
+  - Hiện tại kết quả luôn hiển thị 4 chữ số thập phân (ví dụ `3.0000`) và giữ dấu ngoặc cho hệ số âm (`3x + (-9) = 0`).
+  - Trong các phiên bản tiếp theo, ứng dụng có thể cải tiến rút gọn cách hiển thị biểu thức, bổ sung màn hình giải phương trình bậc hai $ax^2 + bx + c = 0$ và tích hợp `TinyDB` để lưu lại lịch sử các bài toán đã giải.
 
 ---
 
-## 6. Cấu Trúc Dự Án & Quy Trình Đưa Lên GitHub
+## CHƯƠNG 5. TỔ CHỨC MÃ NGUỒN VÀ ĐƯA DỰ ÁN LÊN GITHUB
 
-### 6.1. Cấu trúc thư mục kho lưu trữ
+### 5.1. Cấu trúc kho lưu trữ dự án
+Toàn bộ báo cáo, tệp nguồn MIT App Inventor, ảnh chụp minh chứng và bản mô phỏng tương tác trên trình duyệt được tổ chức khoa học như sau:
+
 ```text
 btapp1/
-├── README.md                                  # Báo cáo tổng hợp & hướng dẫn từng bước
+├── README.md                                  # Báo cáo tổng hợp chính thức
 ├── app/
-│   ├── GiaiPhuongTrinhBacNhat.aia             # File dự án MIT App Inventor chuẩn (Import trực tiếp)
+│   ├── GiaiPhuongTrinhBacNhat.aia             # Tệp dự án MIT App Inventor chuẩn (Import trực tiếp)
 │   └── source_extracted/                      # Mã nguồn giải nén (.scm, .bky, project.properties)
 ├── docs/
-│   ├── 01-gioi-thieu-mit-app-inventor.md      # Chi tiết Phần 1: Hiểu biết về MIT App Inventor
-│   ├── 02-huong-dan-tao-app-3-man-hinh.md     # Chi tiết Phần 2: Hướng dẫn Designer & Blocks
-│   ├── 03-apk-qr-va-cai-dat.md                # Chi tiết Phần 3 & 4: APK, QR, Máy ảo & Điện thoại thật
-│   └── 04-kiem-thu-va-danh-gia.md             # Chi tiết Phần 5: Kiểm thử & Đánh giá kết quả
+│   ├── 01-gioi-thieu-mit-app-inventor.md      # Phụ lục 1: Chi tiết tìm hiểu MIT App Inventor
+│   ├── 02-huong-dan-tao-app-3-man-hinh.md     # Phụ lục 2: Hướng dẫn chi tiết Designer & Blocks
+│   ├── 03-apk-qr-va-cai-dat.md                # Phụ lục 3: Hướng dẫn APK, QR, máy ảo & Android thật
+│   └── 04-kiem-thu-va-danh-gia.md             # Phụ lục 4: Chi tiết kiểm thử & đánh giá thành quả
 ├── images/
-│   ├── screen1-trang-chu.jpg                  # Ảnh chụp thực tế Màn hình 1 trên Android
-│   ├── screen2-tac-gia.jpg                    # Ảnh chụp thực tế Màn hình 2 trên Android
-│   └── screen3-giai-toan.jpg                  # Ảnh chụp thực tế Màn hình 3 trên Android
+│   ├── screen1-trang-chu.jpg                  # Ảnh minh chứng Màn hình 1 trên Android thật
+│   ├── screen2-tac-gia.jpg                    # Ảnh minh chứng Màn hình 2 trên Android thật
+│   └── screen3-giai-toan.jpg                  # Ảnh minh chứng Màn hình 3 trên Android thật
 └── demo/
-    └── index.html                             # Bản mô phỏng tương tác 3 màn hình trên trình duyệt
+    └── index.html                             # Bản mô phỏng tương tác 3 màn hình trên trình duyệt web
 ```
 
-### 6.2. Các lệnh Git (Commit & Push lên GitHub)
-```bash
-# 1. Khởi tạo kho lưu trữ Git tại thư mục dự án
-git init
+### 5.2. Quy trình sử dụng Git (Commit & Push)
+Các thao tác khởi tạo kho lưu trữ cục bộ, đóng gói thay đổi và đồng bộ lên GitHub được thực hiện bằng công cụ dòng lệnh **Git**:
 
-# 2. Liên kết tới repository GitHub
+```bash
+# 1. Khởi tạo kho lưu trữ Git và thiết lập nhánh chính main
+git init
+git branch -M main
+
+# 2. Kết nối tới kho lưu trữ từ xa trên GitHub
 git remote add origin https://github.com/k235480106066-bot/btapp1.git
 
-# 3. Thêm toàn bộ tệp vào vùng chờ (staging)
+# 3. Đưa toàn bộ tệp dự án vào vùng chuẩn bị (staging) và tạo commit
 git add .
+git commit -m "Hoan thanh bao cao va ung dung MIT App Inventor 3 man hinh"
 
-# 4. Tạo commit mô tả nội dung bài tập
-git commit -m "Hoan thanh bai tap MIT App Inventor 3 man hinh giai phuong trinh bac nhat"
-
-# 5. Đổi tên nhánh mặc định sang main và đẩy code lên GitHub
-git branch -M main
+# 4. Đẩy mã nguồn lên GitHub
 git push -u origin main
 ```
+
+---
+
+## KẾT LUẬN
+
+Qua bài tập về nhà này, em đã nắm vững nguyên lý hoạt động của nền tảng **MIT App Inventor**, hiểu rõ quy trình từ thiết kế giao diện (`Designer`), xây dựng thuật toán bằng khối lệnh (`Blocks`), biên dịch ra tệp cài đặt `.apk` và mã QR, cho tới cài đặt kiểm thử thực tế trên điện thoại Android thật cũng như quản lý mã nguồn bằng **Git/GitHub**.
+
+Thực nghiệm cho thấy MIT App Inventor là công cụ cực kỳ trực quan, dễ tiếp cận và hiệu quả cao để hiện thực hóa nhanh các ý tưởng ứng dụng di động cơ bản. Ứng dụng **Giải phương trình bậc nhất 3 màn hình** đã hoạt động ổn định, chính xác trên thiết bị thực tế và đáp ứng trọn vẹn toàn bộ yêu cầu của đề bài.
+
+---
+
+## TÀI LIỆU THAM KHẢO VÀ PHỤ LỤC
+
+1. Massachusetts Institute of Technology (MIT), *MIT App Inventor Official Documentation & Tutorials*, truy cập tại: <https://appinventor.mit.edu/explore/ai2/tutorials>.
+2. MIT App Inventor 2 Web IDE, truy cập tại: <https://ai2.appinventor.mit.edu/>.
+3. Tài liệu phụ lục chi tiết kèm theo trong kho lưu trữ:
+   - [Phụ lục 1: Giới thiệu chi tiết về MIT App Inventor](docs/01-gioi-thieu-mit-app-inventor.md)
+   - [Phụ lục 2: Hướng dẫn từng bước tạo ứng dụng 3 màn hình](docs/02-huong-dan-tao-app-3-man-hinh.md)
+   - [Phụ lục 3: File APK, mã QR và hướng dẫn cài đặt trên máy ảo & điện thoại thật](docs/03-apk-qr-va-cai-dat.md)
+   - [Phụ lục 4: Nhật ký kiểm thử và đánh giá chi tiết](docs/04-kiem-thu-va-danh-gia.md)
+   - [Bản mô phỏng trực quan trên trình duyệt (`demo/index.html`)](demo/index.html)
