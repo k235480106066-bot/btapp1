@@ -1,0 +1,332 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="component_event" id="s3_ev_giai" x="40" y="40">
+    <mutation component_type="Button" is_generic="false" instance_name="btnGiai" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR">btnGiai</field>
+    <statement name="DO">
+      <block type="controls_if" id="if_validate">
+        <mutation elseif="1" else="1"></mutation>
+        <value name="IF0">
+          <block type="logic_or" id="or_empty">
+            <mutation items="2"></mutation>
+            <field name="OP">OR</field>
+            <value name="A">
+              <block type="text_isEmpty" id="empty_a">
+                <value name="VALUE">
+                  <block type="text_trim" id="trim_ea">
+            <value name="TEXT">
+              <block type="component_set_get" id="get_ea">
+                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtA"></mutation>
+                <field name="COMPONENT_SELECTOR">txtA</field>
+                <field name="PROP">Text</field>
+              </block>
+            </value>
+          </block>
+                </value>
+              </block>
+            </value>
+            <value name="B">
+              <block type="text_isEmpty" id="empty_b">
+                <value name="VALUE">
+                  <block type="text_trim" id="trim_eb">
+            <value name="TEXT">
+              <block type="component_set_get" id="get_eb">
+                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtB"></mutation>
+                <field name="COMPONENT_SELECTOR">txtB</field>
+                <field name="PROP">Text</field>
+              </block>
+            </value>
+          </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="component_set_get" id="set_kq_empty">
+        <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblKetQua"></mutation>
+        <field name="COMPONENT_SELECTOR">lblKetQua</field>
+        <field name="PROP">Text</field>
+        <value name="VALUE">
+          <block type="text" id="msg_empty"><field name="TEXT">⚠️ Vui lòng nhập đầy đủ cả hai hệ số a và b!</field></block>
+        </value>
+      </block>
+        </statement>
+        <value name="IF1">
+          <block type="logic_or" id="or_nan">
+            <mutation items="2"></mutation>
+            <field name="OP">OR</field>
+            <value name="A">
+              <block type="logic_negate" id="not_num_a">
+                <value name="BOOL">
+                  <block type="math_is_a_number" id="isnum_a">
+                    <field name="OP">NUMBER</field>
+                    <value name="NUM">
+                      <block type="text_trim" id="trim_na">
+            <value name="TEXT">
+              <block type="component_set_get" id="get_na">
+                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtA"></mutation>
+                <field name="COMPONENT_SELECTOR">txtA</field>
+                <field name="PROP">Text</field>
+              </block>
+            </value>
+          </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="B">
+              <block type="logic_negate" id="not_num_b">
+                <value name="BOOL">
+                  <block type="math_is_a_number" id="isnum_b">
+                    <field name="OP">NUMBER</field>
+                    <value name="NUM">
+                      <block type="text_trim" id="trim_nb">
+            <value name="TEXT">
+              <block type="component_set_get" id="get_nb">
+                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtB"></mutation>
+                <field name="COMPONENT_SELECTOR">txtB</field>
+                <field name="PROP">Text</field>
+              </block>
+            </value>
+          </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO1">
+          <block type="component_set_get" id="set_kq_nan">
+        <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblKetQua"></mutation>
+        <field name="COMPONENT_SELECTOR">lblKetQua</field>
+        <field name="PROP">Text</field>
+        <value name="VALUE">
+          <block type="text" id="msg_nan"><field name="TEXT">❌ Lỗi: Hệ số a và b phải là số hợp lệ (ví dụ: 2, -5, 3.5).</field></block>
+        </value>
+      </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="controls_if" id="if_a_zero">
+            <mutation else="1"></mutation>
+            <value name="IF0">
+              <block type="math_compare" id="cmp_a0">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="text_trim" id="trim_a0">
+            <value name="TEXT">
+              <block type="component_set_get" id="get_a0">
+                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtA"></mutation>
+                <field name="COMPONENT_SELECTOR">txtA</field>
+                <field name="PROP">Text</field>
+              </block>
+            </value>
+          </block>
+                </value>
+                <value name="B">
+                  <block type="math_number" id="num_0_a">
+                    <field name="NUM">0</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="controls_if" id="if_b_zero">
+                <mutation else="1"></mutation>
+                <value name="IF0">
+                  <block type="math_compare" id="cmp_b0">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="text_trim" id="trim_b0">
+            <value name="TEXT">
+              <block type="component_set_get" id="get_b0">
+                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtB"></mutation>
+                <field name="COMPONENT_SELECTOR">txtB</field>
+                <field name="PROP">Text</field>
+              </block>
+            </value>
+          </block>
+                    </value>
+                    <value name="B">
+                      <block type="math_number" id="num_0_b">
+                        <field name="NUM">0</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="component_set_get" id="set_kq_vsn">
+        <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblKetQua"></mutation>
+        <field name="COMPONENT_SELECTOR">lblKetQua</field>
+        <field name="PROP">Text</field>
+        <value name="VALUE">
+          <block type="text" id="msg_vsn"><field name="TEXT">ℹ️ Phương trình: 0x + 0 = 0
+Kết luận: Phương trình có VÔ SỐ NGHIỆM (đúng với mọi x).</field></block>
+        </value>
+      </block>
+                </statement>
+                <statement name="ELSE">
+                  <block type="component_set_get" id="set_kq_vn">
+        <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblKetQua"></mutation>
+        <field name="COMPONENT_SELECTOR">lblKetQua</field>
+        <field name="PROP">Text</field>
+        <value name="VALUE">
+          <block type="text_join" id="join_vn">
+                    <mutation items="3"></mutation>
+                    <value name="ADD0">
+                      <block type="text" id="vn_p0"><field name="TEXT">ℹ️ Phương trình: 0x + (</field></block>
+                    </value>
+                    <value name="ADD1">
+                      <block type="text_trim" id="trim_vnb">
+            <value name="TEXT">
+              <block type="component_set_get" id="get_vnb">
+                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtB"></mutation>
+                <field name="COMPONENT_SELECTOR">txtB</field>
+                <field name="PROP">Text</field>
+              </block>
+            </value>
+          </block>
+                    </value>
+                    <value name="ADD2">
+                      <block type="text" id="vn_p2"><field name="TEXT">) = 0
+Kết luận: Phương trình VÔ NGHIỆM.</field></block>
+                    </value>
+                  </block>
+        </value>
+      </block>
+                </statement>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <block type="component_set_get" id="set_kq_ok">
+        <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblKetQua"></mutation>
+        <field name="COMPONENT_SELECTOR">lblKetQua</field>
+        <field name="PROP">Text</field>
+        <value name="VALUE">
+          <block type="text_join" id="join_ok">
+                <mutation items="6"></mutation>
+                <value name="ADD0">
+                  <block type="text" id="ok_p0"><field name="TEXT">✅ Phương trình: </field></block>
+                </value>
+                <value name="ADD1">
+                  <block type="text_trim" id="trim_oka">
+            <value name="TEXT">
+              <block type="component_set_get" id="get_oka">
+                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtA"></mutation>
+                <field name="COMPONENT_SELECTOR">txtA</field>
+                <field name="PROP">Text</field>
+              </block>
+            </value>
+          </block>
+                </value>
+                <value name="ADD2">
+                  <block type="text" id="ok_p2"><field name="TEXT">x + (</field></block>
+                </value>
+                <value name="ADD3">
+                  <block type="text_trim" id="trim_okb">
+            <value name="TEXT">
+              <block type="component_set_get" id="get_okb">
+                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtB"></mutation>
+                <field name="COMPONENT_SELECTOR">txtB</field>
+                <field name="PROP">Text</field>
+              </block>
+            </value>
+          </block>
+                </value>
+                <value name="ADD4">
+                  <block type="text" id="ok_p4"><field name="TEXT">) = 0
+Nghiệm duy nhất: x = -b / a = </field></block>
+                </value>
+                <value name="ADD5">
+                  <block type="math_format_as_decimal" id="fmt_x">
+                    <value name="NUM">
+                      <block type="math_division" id="div_ba">
+                        <value name="A">
+                          <block type="math_single" id="neg_b">
+                            <field name="OP">NEG</field>
+                            <value name="NUM">
+                              <block type="text_trim" id="trim_calcb">
+            <value name="TEXT">
+              <block type="component_set_get" id="get_calcb">
+                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtB"></mutation>
+                <field name="COMPONENT_SELECTOR">txtB</field>
+                <field name="PROP">Text</field>
+              </block>
+            </value>
+          </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="text_trim" id="trim_calca">
+            <value name="TEXT">
+              <block type="component_set_get" id="get_calca">
+                <mutation component_type="TextBox" set_or_get="get" property_name="Text" is_generic="false" instance_name="txtA"></mutation>
+                <field name="COMPONENT_SELECTOR">txtA</field>
+                <field name="PROP">Text</field>
+              </block>
+            </value>
+          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="PLACES">
+                      <block type="math_number" id="places_4">
+                        <field name="NUM">4</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+        </value>
+      </block>
+            </statement>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="s3_ev_reset" x="40" y="680">
+    <mutation component_type="Button" is_generic="false" instance_name="btnLamMoi" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR">btnLamMoi</field>
+    <statement name="DO">
+      <block type="component_set_get" id="reset_a">
+        <mutation component_type="TextBox" set_or_get="set" property_name="Text" is_generic="false" instance_name="txtA"></mutation>
+        <field name="COMPONENT_SELECTOR">txtA</field>
+        <field name="PROP">Text</field>
+        <value name="VALUE">
+          <block type="text" id="empty_str_a"><field name="TEXT"></field></block>
+        </value>
+        <next>
+          <block type="component_set_get" id="reset_b">
+            <mutation component_type="TextBox" set_or_get="set" property_name="Text" is_generic="false" instance_name="txtB"></mutation>
+            <field name="COMPONENT_SELECTOR">txtB</field>
+            <field name="PROP">Text</field>
+            <value name="VALUE">
+              <block type="text" id="empty_str_b"><field name="TEXT"></field></block>
+            </value>
+            <next>
+              <block type="component_set_get" id="set_kq_reset">
+        <mutation component_type="Label" set_or_get="set" property_name="Text" is_generic="false" instance_name="lblKetQua"></mutation>
+        <field name="COMPONENT_SELECTOR">lblKetQua</field>
+        <field name="PROP">Text</field>
+        <value name="VALUE">
+          <block type="text" id="msg_reset"><field name="TEXT">Kết quả sẽ hiển thị tại đây sau khi bấm GIẢI TOÁN...</field></block>
+        </value>
+      </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="s3_ev_back" x="40" y="880">
+    <mutation component_type="Button" is_generic="false" instance_name="btnQuayLai" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR">btnQuayLai</field>
+    <statement name="DO">
+      <block type="controls_closeScreen" id="s3_close"></block>
+    </statement>
+  </block>
+  <yacodeblocks ya-version="240" language-version="41"></yacodeblocks>
+</xml>

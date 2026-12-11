@@ -1,0 +1,10 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="component_event" id="s2_ev_back" x="40" y="40">
+    <mutation component_type="Button" is_generic="false" instance_name="btnQuayLai" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR">btnQuayLai</field>
+    <statement name="DO">
+      <block type="controls_closeScreen" id="s2_close"></block>
+    </statement>
+  </block>
+  <yacodeblocks ya-version="240" language-version="41"></yacodeblocks>
+</xml>

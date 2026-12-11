@@ -1,0 +1,29 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="component_event" id="s1_ev_giai" x="40" y="40">
+    <mutation component_type="Button" is_generic="false" instance_name="btnVaoGiaiToan" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR">btnVaoGiaiToan</field>
+    <statement name="DO">
+      <block type="controls_openAnotherScreen" id="s1_open_giai">
+        <value name="SCREEN">
+          <block type="text" id="s1_txt_giai">
+            <field name="TEXT">Screen_GiaiToan</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="s1_ev_tacgia" x="40" y="180">
+    <mutation component_type="Button" is_generic="false" instance_name="btnXemTacGia" event_name="Click"></mutation>
+    <field name="COMPONENT_SELECTOR">btnXemTacGia</field>
+    <statement name="DO">
+      <block type="controls_openAnotherScreen" id="s1_open_tacgia">
+        <value name="SCREEN">
+          <block type="text" id="s1_txt_tacgia">
+            <field name="TEXT">Screen_TacGia</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <yacodeblocks ya-version="240" language-version="41"></yacodeblocks>
+</xml>
