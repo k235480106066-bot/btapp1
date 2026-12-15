@@ -56,7 +56,6 @@ Trong bối cảnh phát triển mạnh mẽ của các thiết bị di động,
   - [4.3. Đánh giá thành quả và hướng phát triển](#43-đánh-giá-thành-quả-và-hướng-phát-triển)
 - [CHƯƠNG 5. TỔ CHỨC MÃ NGUỒN VÀ ĐƯA DỰ ÁN LÊN GITHUB](#chương-5-tổ-chức-mã-nguồn-và-đưa-dự-án-lên-github)
 - [KẾT LUẬN](#kết-luận)
-- [TÀI LIỆU THAM KHẢO VÀ PHỤ LỤC](#tài-liệu-tham-khảo-và-phụ-lục)
 
 ---
 
@@ -336,13 +335,4 @@ Thực nghiệm cho thấy MIT App Inventor là công cụ cực kỳ trực qua
 
 ---
 
-## TÀI LIỆU THAM KHẢO VÀ PHỤ LỤC
 
-1. Massachusetts Institute of Technology (MIT), *MIT App Inventor Official Documentation & Tutorials*, truy cập tại: <https://appinventor.mit.edu/explore/ai2/tutorials>.
-2. MIT App Inventor 2 Web IDE, truy cập tại: <https://ai2.appinventor.mit.edu/>.
-3. Tài liệu phụ lục chi tiết kèm theo trong kho lưu trữ:
-   - [Phụ lục 1: Giới thiệu chi tiết về MIT App Inventor](docs/01-gioi-thieu-mit-app-inventor.md)
-   - [Phụ lục 2: Hướng dẫn từng bước tạo ứng dụng 3 màn hình](docs/02-huong-dan-tao-app-3-man-hinh.md)
-   - [Phụ lục 3: File APK, mã QR và hướng dẫn cài đặt trên máy ảo & điện thoại thật](docs/03-apk-qr-va-cai-dat.md)
-   - [Phụ lục 4: Nhật ký kiểm thử và đánh giá chi tiết](docs/04-kiem-thu-va-danh-gia.md)
-   - [Bản mô phỏng trực quan trên trình duyệt (`demo/index.html`)](demo/index.html)
