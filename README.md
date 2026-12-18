@@ -143,6 +143,10 @@ flowchart LR
 | | `vaOutput`, `lblTieuDeKQ`, `lblKetQua` | `VerticalArrangement`, `Label` | Khung hiển thị kết quả đầu ra trên nền xanh nhạt (`#ECFDF5`). |
 | | `btnQuayLai` | `Button` | Nút quay lại màn hình chính (`Screen1`). |
 
+![Hình 2.2. Giao diện thiết kế toàn màn hình dự án GiaiPhuongTrinhBacNhat trên MIT App Inventor](images/mit-designer.jpg)
+
+*Hình 2.2. Ảnh chụp toàn màn hình giao diện thiết kế (Designer) dự án `GiaiPhuongTrinhBacNhat` trên MIT App Inventor*
+
 ### 2.3. Hướng dẫn lập trình khối lệnh (Chế độ Blocks)
 
 Chuyển sang tab **Blocks** ở góc trên bên phải để lắp ghép logic cho từng màn hình. Nhờ cấu trúc tiếng Anh gần gũi, ngay cả người chưa biết lập trình cũng có thể đọc hiểu ngay lập tức:
@@ -216,6 +220,10 @@ Tệp `GiaiPhuongTrinhBacNhat.apk` thu được sau khi biên dịch là gói c�
 ### 3.2. Vai trò và phân loại mã QR trong MIT App Inventor
 Trong MIT App Inventor tồn tại hai loại mã QR với mục đích hoàn toàn khác nhau:
 
+![Hình 3.1. Kết quả biên dịch file APK và mã QR trên MIT App Inventor](images/mit-build-apk-qr.jpg)
+
+*Hình 3.1. Ảnh chụp toàn màn hình hộp thoại kết quả biên dịch tệp `.apk` và mã QR tải ứng dụng trên MIT App Inventor*
+
 *Bảng 3.1. Phân biệt mã QR khi Build APK và mã QR khi Connect AI Companion*
 
 | Tiêu chí | Mã QR khi `Build → Android App (.apk)` | Mã QR khi `Connect → AI Companion` |
@@ -247,10 +255,18 @@ Trong MIT App Inventor tồn tại hai loại mã QR với mục đích hoàn to
 
 Ứng dụng được xuất từ tệp dự án [`app/GiaiPhuongTrinhBacNhat.aia`](app/GiaiPhuongTrinhBacNhat.aia), biên dịch sang tệp `.apk` trên MIT App Inventor và cài đặt thành công trên điện thoại Android thật. Kết quả hiển thị trực quan của cả 3 màn hình được ghi nhận như sau:
 
-| Hình 4.1. Màn hình 1 (`Screen1`) | Hình 4.2. Màn hình 2 (`Screen_TacGia`) | Hình 4.3. Màn hình 3 (`Screen_GiaiToan`) |
+![Hình 4.1. Tổng quan 3 màn hình ứng dụng chạy thực tế trên điện thoại Android](images/android-3-man-hinh.png)
+
+*Hình 4.1. Ảnh tổng hợp 3 màn hình ứng dụng `GiaiPTBacNhat` chạy thực tế trên điện thoại Android (trái sang phải: `Screen1` – Trang chủ, `Screen_TacGia` – Thông tin tác giả, `Screen_GiaiToan` – Kiểm thử thực tế `a = 3`, `b = -9` cho kết quả `x = 3.0000`)*
+
+<details>
+<summary>Xem riêng từng ảnh chụp độ phân giải đầy đủ của 3 màn hình</summary>
+
+| Màn hình 1 (`Screen1`) | Màn hình 2 (`Screen_TacGia`) | Màn hình 3 (`Screen_GiaiToan`) |
 | :---: | :---: | :---: |
-| <img src="images/screen1-trang-chu.jpg" width="245" alt="Hình 4.1 - Màn hình 1 Trang chủ" /> | <img src="images/screen2-tac-gia.jpg" width="245" alt="Hình 4.2 - Màn hình 2 Thông tin tác giả" /> | <img src="images/screen3-giai-toan.jpg" width="245" alt="Hình 4.3 - Màn hình 3 Giải toán" /> |
-| Hiển thị thông báo bài toán `ax + b = 0` và 2 nút bấm điều hướng rõ ràng | Hiển thị đầy đủ thông tin sinh viên thực hiện và nút quay lại trang chủ | Thử nghiệm thực tế nhập `a = 3`, `b = -9` và nhận kết quả chính xác `x = 3.0000` |
+| <img src="images/screen1-trang-chu.jpg" width="245" alt="Màn hình 1 Trang chủ" /> | <img src="images/screen2-tac-gia.jpg" width="245" alt="Màn hình 2 Thông tin tác giả" /> | <img src="images/screen3-giai-toan.jpg" width="245" alt="Màn hình 3 Giải toán" /> |
+
+</details>
 
 ### 4.2. Kịch bản tương tác và kết quả kiểm thử
 
@@ -260,9 +276,9 @@ Sau khi cài đặt thành công, tiến hành tương tác trực tiếp qua c�
 
 | Mã TC | Chức năng / Tình huống kiểm thử | Dữ liệu đầu vào (Input) | Kết quả kỳ vọng (Expected Output) | Kết quả thực tế ghi nhận | Trạng thái |
 | :---: | :--- | :--- | :--- | :--- | :---: |
-| **TC01** | Chuyển từ `Screen1` sang `Screen_TacGia` và quay lại | Bấm nút **XEM THÔNG TIN TÁC GIẢ** → **QUAY LẠI** | Hiển thị đúng thông tin tác giả (Thành – K59KMT – K235480106066) và trở về `Screen1` | Chuyển trang mượt, đúng nội dung *(Hình 4.2)* | **Đạt** |
+| **TC01** | Chuyển từ `Screen1` sang `Screen_TacGia` và quay lại | Bấm nút **XEM THÔNG TIN TÁC GIẢ** → **QUAY LẠI** | Hiển thị đúng thông tin tác giả (Thành – K59KMT – K235480106066) và trở về `Screen1` | Chuyển trang mượt, đúng nội dung *(Hình 4.1)* | **Đạt** |
 | **TC02** | Chuyển từ `Screen1` sang `Screen_GiaiToan` | Bấm nút **VÀO GIẢI TOÁN** | Mở giao diện nhập liệu `txtA`, `txtB`, nút giải và khung output | Mở đúng giao diện yêu cầu | **Đạt** |
-| **TC03** | Giải nghiệm nguyên dương *(đã chụp minh chứng)* | `a = 3`, `b = -9` | `✅ Phương trình: 3x + (-9) = 0` → `x = 3.0000` | Hiển thị chính xác `x = 3.0000` *(Hình 4.3)* | **Đạt** |
+| **TC03** | Giải nghiệm nguyên dương *(đã chụp minh chứng)* | `a = 3`, `b = -9` | `✅ Phương trình: 3x + (-9) = 0` → `x = 3.0000` | Hiển thị chính xác `x = 3.0000` *(Hình 4.1)* | **Đạt** |
 | **TC04** | Giải nghiệm nguyên âm | `a = 4`, `b = 8` | `✅ Phương trình: 4x + (8) = 0` → `x = -2.0000` | Hiển thị chính xác `x = -2.0000` | **Đạt** |
 | **TC05** | Giải nghiệm thập phân vô hạn tuần hoàn | `a = 3`, `b = 5` | `✅ Phương trình: 3x + (5) = 0` → `x = -1.6667` | Làm tròn chuẩn 4 chữ số thập phân (`-1.6667`) | **Đạt** |
 | **TC06** | Trường hợp đặc biệt: Vô nghiệm | `a = 0`, `b = 7` | `ℹ️ Phương trình: 0x + (7) = 0` → `VÔ NGHIỆM` | Xử lý an toàn, không lỗi chia cho 0 | **Đạt** |
@@ -299,6 +315,9 @@ btapp1/
 │   ├── 03-apk-qr-va-cai-dat.md                # Phụ lục 3: Hướng dẫn APK, QR, máy ảo & Android thật
 │   └── 04-kiem-thu-va-danh-gia.md             # Phụ lục 4: Chi tiết kiểm thử & đánh giá thành quả
 ├── images/
+│   ├── mit-designer.jpg                       # Ảnh toàn màn hình giao diện thiết kế MIT App Inventor
+│   ├── mit-build-apk-qr.jpg                   # Ảnh toàn màn hình kết quả Build APK & mã QR
+│   ├── android-3-man-hinh.png                 # Ảnh ghép 3 màn hình chạy thực tế trên điện thoại Android
 │   ├── screen1-trang-chu.jpg                  # Ảnh minh chứng Màn hình 1 trên Android thật
 │   ├── screen2-tac-gia.jpg                    # Ảnh minh chứng Màn hình 2 trên Android thật
 │   └── screen3-giai-toan.jpg                  # Ảnh minh chứng Màn hình 3 trên Android thật

@@ -14,6 +14,8 @@ Bạn có thể làm những việc sau với file `GiaiPhuongTrinhBacNhat.apk`:
 
 ## 2. Mã QR làm gì với nó?
 
+![Kết quả Build file APK và mã QR trên MIT App Inventor](../images/mit-build-apk-qr.jpg)
+
 Khi bấm **Build → Android App (.apk)** hoàn tất, MIT App Inventor hiển thị một **mã QR** ngay cạnh nút *Download .apk now*.
 
 - **Bản chất của mã QR này:** Nó mã hóa một **đường dẫn URL tải trực tiếp file `.apk`** vừa được tạo trên máy chủ đám mây của MIT.

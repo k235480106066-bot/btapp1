@@ -164,6 +164,12 @@ do
 
 ---
 
+## Ảnh chụp giao diện thiết kế thực tế trên MIT App Inventor
+
+![Giao diện thiết kế trên MIT App Inventor](../images/mit-designer.jpg)
+
+---
+
 ## Bước 4: Kiểm thử nhanh & Biên dịch ra APK
 1. **Chạy thử trực tiếp bằng điện thoại (không cần build):**
    - Cài ứng dụng **MIT AI2 Companion** từ Google Play trên điện thoại.
